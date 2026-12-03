@@ -13,6 +13,7 @@ import ProjectRecommendations from "./ProjectRecommendations";
 import EvidenceModule from "./EvidenceModule";
 import TechnicalReportsModule from "./TechnicalReportsModule";
 import RecyclingPracticesModule from "./RecyclingPracticesModule";
+import { getMaterialPrice } from "../data/material-prices";
 
 type Section =
   | "Overview"
@@ -323,6 +324,23 @@ export default function Home() {
           <p className="mt-2 min-h-[60px] text-xs leading-5 text-[#829084]">
             {material.description}
           </p>
+
+          <div className="mt-3 rounded-lg bg-[#f8f5ee] px-3 py-2">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-[#77736d]">Indicative market price</p>
+            {(() => {
+              const price = getMaterialPrice(material.name);
+              return price ? (
+                <>
+                  <p className="mt-1 text-sm font-bold text-[#354a5b]">
+                    ₹{price.low.toLocaleString("en-IN")} – ₹{price.high.toLocaleString("en-IN")} <span className="text-[10px] font-medium">/ {price.unit}</span>
+                  </p>
+                  <p className="mt-1 text-[10px] text-[#77736d]">{price.region} · {price.effectiveDate}</p>
+                </>
+              ) : (
+                <p className="mt-1 text-[11px] text-[#77736d]">Price not yet verified · request a local quotation</p>
+              );
+            })()}
+          </div>
 
           <div className="mt-4 flex flex-wrap gap-2">
             <button
