@@ -328,7 +328,7 @@ export default function Home() {
           <div className="mt-3 rounded-lg bg-[#f8f5ee] px-3 py-2">
             <p className="text-[10px] font-semibold uppercase tracking-wide text-[#77736d]">Indicative market price</p>
             {(() => {
-              const price = getMaterialPrice(material.name, material.category);
+              const price = getMaterialPrice(material.name);
               return price ? (
                 <>
                   <p className="mt-1 text-sm font-bold text-[#354a5b]">
