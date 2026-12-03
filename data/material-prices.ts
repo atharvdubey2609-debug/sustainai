@@ -11,10 +11,8 @@ export type MaterialPrice = {
 
 // Bhopal reference prices. Each entry keeps its published unit and source.
 // They are market indications, not quotations or guaranteed purchase prices.
-const BHP = "Bhopal, Madhya Pradesh";
 const DATE = "November 2026";
 const INFRA = "https://www.infralens.in/prices/bhopal";
-const TODAY = "https://property.todaypricerates.com/construction-building-materials-rate-in-Bhopal";
 const GENUINE = "https://genuinerate.com/rates/bhopal";
 
 const price = (
