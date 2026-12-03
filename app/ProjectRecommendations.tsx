@@ -41,6 +41,17 @@ const exposureOptions = [
   "High Temperature",
   "Chemical Exposure",
   "Underground / Soil Contact",
+  "Freeze-thaw / Cold climate",
+  "Industrial / Polluted atmosphere",
+];
+
+const concreteExposureOptions = [
+  "Not applicable / Not assessed",
+  "Mild",
+  "Moderate",
+  "Severe",
+  "Very severe",
+  "Extreme",
 ];
 
 const structuralOptions = [
@@ -487,6 +498,24 @@ function getRecommendations(
         );
       }
 
+      if (form.exposure.includes("Freeze-thaw")) {
+        cautions.push(
+          "Assess freeze-thaw cycling, saturation and de-icing exposure where relevant; confirm local design requirements."
+        );
+      }
+
+      if (form.exposure.includes("Industrial")) {
+        cautions.push(
+          "Identify the actual airborne chemicals and deposition conditions; generic industrial exposure labels are not a durability design."
+        );
+      }
+
+      if (form.concreteExposure !== "Not applicable / Not assessed") {
+        cautions.push(
+          `Selected concrete exposure class: ${form.concreteExposure}. Confirm classification against the current applicable concrete code and the actual site conditions before mix design or cover specification.`
+        );
+      }
+
       if (
         form.structuralRole === "Structural / Load-bearing" ||
         form.structuralRole === "Both"
@@ -722,6 +751,18 @@ export default function ProjectRecommendations() {
             </select>
           </Field>
 
+          <Field label="Concrete exposure class (IS 456 classification)">
+            <select
+              value={form.concreteExposure}
+              onChange={(e) => updateField("concreteExposure", e.target.value)}
+              className="field"
+            >
+              {concreteExposureOptions.map((item) => (
+                <option key={item}>{item}</option>
+              ))}
+            </select>
+          </Field>
+
           <Field label="Intended Structural Role">
             <select
               value={form.structuralRole}
@@ -832,7 +873,7 @@ export default function ProjectRecommendations() {
             </h2>
 
             <p className="mt-2 text-xs leading-6 text-[#718174]">
-              Application: {form.application} · Exposure: {form.exposure}
+              Application: {form.application} · Site condition: {form.exposure} · Concrete exposure: {form.concreteExposure}
             </p>
 
             <p className="mt-1 text-xs text-[#718174]">
