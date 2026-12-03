@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">SustainAI sustainable construction logo</title>
+  <defs>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#91c957"/>
+      <stop offset="1" stop-color="#17613e"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="27" fill="#edf5e9"/>
+  <path d="M19 88V52l23-14v50M47 88V27l23 14v47" fill="none" stroke="#174c37" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M69 51l26-17 13 8v9L69 69z" fill="#c7b99e"/>
+  <path d="M83 32l22-14 8 4-22 15M105 22v25m-5 0h10" fill="none" stroke="#174c37" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M57 99c13-25 34-34 52-31-5 23-21 39-46 40-15 1-28-4-39-12 14 1 24 2 33 3z" fill="url(#leaf)"/>
+  <path d="M55 101c17-10 32-22 47-34" fill="none" stroke="#f4f8ee" stroke-width="3" stroke-linecap="round"/>
+  <path d="M15 106c24 10 62 12 93 0" fill="none" stroke="#174c37" stroke-width="4" stroke-linecap="round"/>
+</svg>
