@@ -19,13 +19,6 @@ export const materialPrices: Record<string, MaterialPrice> = {
     sourceLabel: "MP construction-material rate reference",
     note: "Generic cement rate; confirm cement type, grade, GST and delivery."
   },
-  "Fly Ash Based Portland Pozzolana Cement": {
-    low: 320, high: 370, unit: "50 kg bag", region: "Madhya Pradesh",
-    effectiveDate: "December 2026",
-    source: "https://property.todaypricerates.com/Madhya-Pradesh-construction-building-materials-rate",
-    sourceLabel: "MP construction-material rate reference",
-    note: "Indicative cement-market range; PPC-specific dealer quote required."
-  },
   "Natural River Sand": {
     low: 75, high: 87, unit: "CFT (derived from 100 CFT rate)", region: "Madhya Pradesh",
     effectiveDate: "December 2026",
@@ -53,13 +46,6 @@ export const materialPrices: Record<string, MaterialPrice> = {
     source: "https://property.todaypricerates.com/Madhya-Pradesh-construction-building-materials-rate",
     sourceLabel: "MP construction-material rate reference",
     note: "Generic cement-block listing; block dimensions and strength class may differ."
-  },
-  "Autoclaved Aerated Concrete Block (AAC)": {
-    low: 43, high: 52, unit: "CFT-equivalent not verified", region: "Madhya Pradesh",
-    effectiveDate: "December 2026",
-    source: "https://property.todaypricerates.com/Madhya-Pradesh-construction-building-materials-rate",
-    sourceLabel: "MP construction-material rate reference",
-    note: "Published unit is cubic metre; price is retained as a per-cubic-metre range below."
   },
   "Crushed Stone Aggregate": {
     low: 41, high: 49, unit: "CFT", region: "Madhya Pradesh",
