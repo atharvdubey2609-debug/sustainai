@@ -134,6 +134,18 @@ export default function StandardsModule() {
         </p>
       </header>
 
+      <section className="rounded-2xl border border-[#d9d5cc] bg-[#f5efe2] p-5">
+        <p className="text-sm font-bold text-[#354a5b]">Standards currency notice · checked 3 December 2026</p>
+        <p className="mt-2 text-xs leading-6 text-[#5e625e]">
+          This catalogue is a curated reference, not a live BIS feed. One confirmed update is IS 1077:2025 (Sixth Revision), which supersedes IS 1077:1992; the Gazette lists the older edition for withdrawal from 26 February 2026. IS 383:2016 is shown by BIS as reviewed in 2025 and reaffirmed in July 2025. Other entries still require individual status, amendment and scope checks before specification.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-4 text-xs font-semibold">
+          <a className="text-[#98502f] underline" href="https://egazette.gov.in/WriteReadData/2025/265872.pdf" target="_blank" rel="noreferrer">IS 1077:2025 Gazette notification</a>
+          <a className="text-[#98502f] underline" href="https://standards.bis.gov.in/website/standard-details" target="_blank" rel="noreferrer">BIS Standard Details</a>
+          <a className="text-[#98502f] underline" href="https://www.bis.gov.in/Know-Your-Standard/?lang=en" target="_blank" rel="noreferrer">BIS Know Your Standard</a>
+        </div>
+      </section>
+
       {/* SUMMARY CARDS */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <SummaryCard
