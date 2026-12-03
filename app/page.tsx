@@ -12,6 +12,7 @@ import StandardsModule from "./StandardsModule";
 import ProjectRecommendations from "./ProjectRecommendations";
 import EvidenceModule from "./EvidenceModule";
 import TechnicalReportsModule from "./TechnicalReportsModule";
+import RecyclingPracticesModule from "./RecyclingPracticesModule";
 
 type Section =
   | "Overview"
@@ -20,7 +21,8 @@ type Section =
   | "Compare Materials"
   | "IS Standards"
   | "Evidence & Verification"
-  | "Technical Reports";
+  | "Technical Reports"
+  | "Recycling Practices";
 
 const navigation: {
   name: Section;
@@ -42,6 +44,7 @@ const navigation: {
     description: "Test reports & certificates",
   },
   { name: "Technical Reports", icon: "▧", description: "Project documentation" },
+  { name: "Recycling Practices", icon: "♻", description: "Reuse & material recovery" },
 ];
 
 function propertyText(value: unknown): string {
@@ -1062,6 +1065,9 @@ export default function Home() {
 
             {/* TECHNICAL REPORTS */}
             {active === "Technical Reports" && <TechnicalReportsModule />}
+
+            {/* RECYCLING METHODS AND PRACTICES */}
+            {active === "Recycling Practices" && <RecyclingPracticesModule />}
 
             {/* FOOTER */}
             <footer className="mt-12 border-t border-[#e5e9df] pt-6">
