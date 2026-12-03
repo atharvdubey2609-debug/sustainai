@@ -4,6 +4,7 @@
 import { useMemo, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { materials, type Material } from "../data/materials";
+import { getMaterialPrice } from "../data/material-prices";
 
 const projectTypes = [
   "Residential Building",
@@ -527,9 +528,9 @@ function getRecommendations(
         );
       }
 
-      if (form.budget !== "Not decided") {
+      if (form.budget !== "Not decided" && !getMaterialPrice(material.name)) {
         cautions.push(
-          "Current material prices are unavailable; budget suitability has not been evaluated."
+          "No comparable local price is currently verified for this catalogue entry; request a current local quotation before budget decisions."
         );
       }
 
@@ -902,6 +903,25 @@ export default function ProjectRecommendations() {
                       title="Why it was identified"
                       items={item.reasons}
                     />
+
+                    <div className="rounded-xl border border-[#ded7cc] bg-[#f8f5ee] p-4">
+                      <p className="text-xs font-semibold">Indicative price reference</p>
+                      {(() => {
+                        const price = getMaterialPrice(item.material.name);
+                        return price ? (
+                          <>
+                            <p className="mt-2 text-lg font-bold text-[#354a5b]">
+                              ₹{price.low.toLocaleString("en-IN")} – ₹{price.high.toLocaleString("en-IN")} <span className="text-xs font-medium">/ {price.unit}</span>
+                            </p>
+                            <p className="mt-1 text-[11px] text-[#77736d]">{price.region} · {price.effectiveDate}</p>
+                            <p className="mt-2 text-[11px] leading-5 text-[#77736d]">{price.note}</p>
+                            <a href={price.source} target="_blank" rel="noreferrer" className="mt-2 inline-block text-[11px] font-semibold text-[#98502f] underline">{price.sourceLabel}</a>
+                          </>
+                        ) : (
+                          <p className="mt-2 text-xs leading-5 text-[#77736d]">Price not yet verified for this material and sale unit. Obtain a dated quotation for the project location.</p>
+                        );
+                      })()}
+                    </div>
 
                     <DetailList
                       title="Applications in catalogue"
