@@ -376,8 +376,22 @@ export default function Home() {
         <aside className="hidden w-[255px] shrink-0 border-r border-[#e4e9df] bg-[#fffefa] lg:flex lg:flex-col">
           <div className="border-b border-[#e8ece5] px-6 py-7">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#174c37] text-xl font-bold text-white">
-                S
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#edf5e9] p-1 shadow-inner">
+                <svg viewBox="0 0 100 100" role="img" aria-label="SustainAI green construction logo" className="h-full w-full">
+                  <defs>
+                    <linearGradient id="sustainLeaf" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stopColor="#79b84a" />
+                      <stop offset="1" stopColor="#17613e" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M12 78V42L36 27V78M39 78V16L61 29V78" fill="none" stroke="#174c37" strokeWidth="7" strokeLinejoin="round"/>
+                  <path d="M56 38L78 24L91 31L91 39L56 55Z" fill="#c8bda6"/>
+                  <path d="M69 22L90 9L98 13L77 27" fill="none" stroke="#174c37" strokeWidth="3" strokeLinecap="round"/>
+                  <path d="M91 13V35M87 35H95" fill="none" stroke="#174c37" strokeWidth="2.5" strokeLinecap="round"/>
+                  <path d="M49 84C61 61 80 54 93 56C89 74 75 89 53 91C40 92 29 88 20 82C32 82 42 83 49 84Z" fill="url(#sustainLeaf)"/>
+                  <path d="M48 86C61 78 73 69 86 60" fill="none" stroke="#f4f8ee" strokeWidth="2.5" strokeLinecap="round"/>
+                  <path d="M8 88C28 97 58 99 83 89" fill="none" stroke="#174c37" strokeWidth="4" strokeLinecap="round"/>
+                </svg>
               </div>
 
               <div>
