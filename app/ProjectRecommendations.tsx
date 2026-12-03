@@ -77,6 +77,7 @@ type ProjectDetails = {
   location: string;
   application: string;
   exposure: string;
+  concreteExposure: string;
   structuralRole: string;
   strengthRequirement: string;
   budget: string;
@@ -90,6 +91,7 @@ const initialForm: ProjectDetails = {
   location: "",
   application: "Non-load-bearing Walls",
   exposure: "Normal / Indoor",
+  concreteExposure: "Not applicable / Not assessed",
   structuralRole: "Non-structural",
   strengthRequirement: "",
   budget: "Moderate",
