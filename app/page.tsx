@@ -328,13 +328,15 @@ export default function Home() {
           <div className="mt-3 rounded-lg bg-[#f8f5ee] px-3 py-2">
             <p className="text-[10px] font-semibold uppercase tracking-wide text-[#77736d]">Indicative market price</p>
             {(() => {
-              const price = getMaterialPrice(material.name);
+              const price = getMaterialPrice(material.name, material.category);
               return price ? (
                 <>
                   <p className="mt-1 text-sm font-bold text-[#354a5b]">
                     ₹{price.low.toLocaleString("en-IN")} – ₹{price.high.toLocaleString("en-IN")} <span className="text-[10px] font-medium">/ {price.unit}</span>
                   </p>
                   <p className="mt-1 text-[10px] text-[#77736d]">{price.region} · {price.effectiveDate}</p>
+                  <a href={price.source} target="_blank" rel="noreferrer" className="mt-1 inline-block text-[10px] font-semibold text-[#47734f] underline underline-offset-2">{price.sourceLabel}</a>
+                  <p className="mt-1 text-[10px] leading-4 text-[#77736d]">{price.note}</p>
                 </>
               ) : (
                 <p className="mt-1 text-[11px] text-[#77736d]">Price not yet verified · request a local quotation</p>
@@ -473,8 +475,8 @@ export default function Home() {
                   Construction Project Workspace
                 </div>
 
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#174c37] text-sm font-semibold text-white">
-                  S
+                <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[#dce8d8] bg-white p-1 shadow-sm">
+                  <img src="/sustainai-logo.svg" alt="SustainAI logo" className="h-full w-full object-contain" />
                 </div>
               </div>
             </div>
