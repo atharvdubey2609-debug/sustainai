@@ -25,7 +25,7 @@ html { min-height: 100%; scroll-behavior: smooth; background: var(--background);
 body {
   min-height: 100vh; margin: 0; color: var(--foreground);
   background:
-    linear-gradient(rgba(238,236,230,.95),rgba(238,236,230,.95)),
+    linear-gradient(rgba(238,236,230,.87),rgba(238,236,230,.87)),
     url("https://www.immodurable.blog/wp-content/uploads/2024/10/AI_Generated_Image_2024-10-18_466943231020201.jpg") center / cover fixed;
   background-size: auto, cover;
   font-family: var(--font-geist-sans), Arial, sans-serif;
