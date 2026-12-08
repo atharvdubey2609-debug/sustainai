@@ -503,6 +503,55 @@ const conventionalAlternatives: Record<string, string> = {
   "Construction Systems": "Conventional cast-in-situ reinforced concrete construction"
 };
 
+// Research and laboratory evidence reviewed from publicly accessible sources.
+// Numerical results below belong to the cited specimen/mix/programme only; they are
+// not universal product properties, BIS certification or project design values.
+const researchEvidence: Record<string, Material["evidence"]> = {
+  MAT008: [
+    { title: "NIT Rourkela laboratory test report for supplied fly ash brick samples (2017)", url: "https://cdn.cseindia.org/attachments/0.17666400_1533101012_Understanding-of-different-fly-ash-manufacturing-machines--Neptune.pdf#page=52", type: "Institutional laboratory test report" }
+  ],
+  MAT013: [
+    { title: "A Design Mix Procedure and Durability Evaluation of GGBFS & Fly Ash Based Geopolymer Concrete (2022)", url: "https://doi.org/10.14445/22315381/IJETT-V70I11P219", type: "Experimental research paper" },
+    { title: "Exploration of mechanical and durability characteristics of fly ash-GGBFS based green geopolymer concrete (2020)", url: "https://doi.org/10.1007/s42452-020-2720-5", type: "Experimental research paper" }
+  ],
+  MAT018: [
+    { title: "Comparative Study on the Strength and Durability Properties of Concrete with Manufactured Sand (2015)", url: "https://doi.org/10.17485/ijst/2015/v8i36/88614", type: "Experimental research paper" },
+    { title: "Smart construction material: Utilization of M-sand to mitigate environmental pollution and generalized mix design thereof", url: "https://www.sciencedirect.com/science/article/pii/S2214785323015833", type: "Laboratory mix-design research" }
+  ],
+  MAT019: [
+    { title: "CSIR-Structural Engineering Research Centre Annual Report 2023-24: Recycled Aggregate Quality Characterization", url: "https://serc.res.in/sites/default/files/Annual-Report-2023-24.pdf#page=60", type: "Government research laboratory annual report" },
+    { title: "Green Concrete from Sustainable Recycled Coarse Aggregates: Mechanical and Durability Properties (2015)", url: "https://doi.org/10.1155/2015/281043", type: "Experimental research paper" }
+  ],
+  MAT036: [
+    { title: "CEPT University / Greentech Knowledge Solutions: Thermal Performance of Walling Material and Wall Technology, Part I (2022), sample EB01", url: "https://carbse.org/administrator/upload/PDF/_1716811345.pdf#page=106", type: "Institutional material testing report" },
+    { title: "IISc thesis: Static and Dynamic Behavior of Reinforced Masonry — stabilized earth block laboratory tests", url: "https://etd.iisc.ac.in/static/etd/abstracts/4710/G26993.pdf#page=105", type: "University thesis with laboratory tests" }
+  ]
+};
+
+const researchProperties: Record<string, Material["properties"]> = {
+  MAT008: [
+    { property: "Compressive strength (individual supplied samples)", value: "9.3–13.4", unit: "MPa", source: "NIT Rourkela laboratory test report, 2017; six submitted samples only" },
+    { property: "Water absorption (individual supplied samples)", value: "14.2–22.9", unit: "%", source: "NIT Rourkela laboratory test report, 2017; six submitted samples only" }
+  ],
+  MAT013: [
+    { property: "28-day compressive strength", value: "56.46", unit: "MPa", source: "Pruthviraj & Anadinni (2022), specific M40 GGBFS/fly ash geopolymer mix; not a generic binder property" },
+    { property: "28-day split tensile strength", value: "5.08", unit: "MPa", source: "Pruthviraj & Anadinni (2022), specific M40 GGBFS/fly ash geopolymer mix" }
+  ],
+  MAT018: [
+    { property: "Reported compressive-strength change at 60% M-sand replacement", value: "+20", unit: "% vs study control mix", source: "Vijaya & Senthil Selvan (2015), study-specific M30/M40/M50 concrete mixes; not a guaranteed outcome" }
+  ],
+  MAT019: [
+    { property: "Water absorption, recycled concrete aggregate 10 mm", value: "about 3", unit: "times natural aggregate", source: "CSIR-SERC Annual Report 2023-24; source-specific aggregate characterization" },
+    { property: "Water absorption, recycled concrete aggregate 20 mm", value: "about 6", unit: "times natural aggregate", source: "CSIR-SERC Annual Report 2023-24; source-specific aggregate characterization" }
+  ],
+  MAT036: [
+    { property: "Compressive strength", value: "2.91", unit: "MPa", source: "CEPT University report (2022), sample EB01 collected in Puducherry; sand-soil-cement block" },
+    { property: "Water absorption", value: "12", unit: "%", source: "CEPT University report (2022), sample EB01 collected in Puducherry" },
+    { property: "Dry density", value: "1993", unit: "kg/m³", source: "CEPT University report (2022), sample EB01 collected in Puducherry" },
+    { property: "Thermal conductivity", value: "0.9669", unit: "W/m·K", source: "CEPT University report (2022), sample EB01 collected in Puducherry" }
+  ]
+};
+
 // Build the material catalogue and attach local photographs where available.
 const materials: Material[] = [];
 
@@ -528,7 +577,7 @@ for (const [category, entries] of Object.entries(catalogue)) {
         [],
 
       // Product-specific measured values are not yet populated.
-      properties: [],
+      properties: researchProperties[id] ?? [],
 
       advantages: categoryAdvantages[category] ?? [],
       limitations: categoryLimitations[category] ?? [],
@@ -541,8 +590,8 @@ for (const [category, entries] of Object.entries(catalogue)) {
 
       image: imageData ?? null,
 
-      evidence: [],
-      verificationStatus: "pending"
+      evidence: researchEvidence[id] ?? [],
+      verificationStatus: researchEvidence[id] ? "partially-verified" : "pending"
     });
 
     nextId++;
