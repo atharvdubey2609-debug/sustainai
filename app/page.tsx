@@ -561,7 +561,7 @@ export default function Home() {
                   <p className="mt-3 text-sm leading-7 text-[#788579]">{chosenProfile.benefit}</p>
                   <button
                     type="button"
-                    onClick={() => setHasEnteredWorkspace(true)}
+                    onClick={() => { setActive("Overview"); setHasEnteredWorkspace(true); }}
                     className="mt-6 inline-flex items-center rounded-xl bg-[#174c37] px-6 py-3.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#286448]"
                   >
                     Continue to SustainAI <span className="ml-2">→</span>
@@ -749,10 +749,10 @@ export default function Home() {
 
                       <button
                         type="button"
-                        onClick={() => navigateTo("Compare Materials")}
+                        onClick={() => navigateTo(selectedProfile === "Laboratory" ? "IS Standards" : "Compare Materials")}
                         className="rounded-xl border border-[#7eaa8b] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#286448]"
                       >
-                        Build a Material Shortlist
+                        {selectedProfile === "Laboratory" ? "Review IS Standards" : selectedProfile === "Individual" ? "Compare Home Materials" : selectedProfile === "Contractor" ? "Build a Material Shortlist" : "Compare for Your Project"}
                       </button>
                     </div>
                   </div>
@@ -769,7 +769,7 @@ export default function Home() {
                     <h2 className="mt-1 text-lg font-semibold">{selectedProfile === "Individual" ? "Homeowner / Individual" : selectedProfile === "Contractor" ? "Contractor / Builder" : selectedProfile === "Laboratory" ? "Laboratory / QA-QC" : "Student / Researcher"}</h2>
                     <p className="mt-1 text-xs text-[#829084]">Your dashboard and navigation are tailored to this profile.</p>
                   </div>
-                  <button type="button" onClick={() => setHasEnteredWorkspace(false)} className="rounded-xl border border-[#dce8d8] px-4 py-2.5 text-xs font-semibold text-[#47734f] hover:bg-[#f2f6ef]">Change profile</button>
+                  <button type="button" onClick={() => { setActive("Overview"); setHasEnteredWorkspace(false); }} className="rounded-xl border border-[#dce8d8] px-4 py-2.5 text-xs font-semibold text-[#47734f] hover:bg-[#f2f6ef]">Change profile</button>
                 </section>
 
                 {/* DASHBOARD STATS */}
@@ -799,7 +799,11 @@ export default function Home() {
                       note: "Evidence review required",
                       icon: "◷",
                     },
-                  ].map((stat) => (
+                  ].filter((stat) => {
+                    if (selectedProfile === "Individual") return stat.label !== "Pending Verification";
+                    if (selectedProfile === "Laboratory") return stat.label !== "Selected for Comparison";
+                    return true;
+                  }).map((stat) => (
                     <div
                       key={stat.label}
                       className="rounded-2xl border border-[#e5e9df] bg-white p-5"
