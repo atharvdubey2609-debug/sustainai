@@ -48,7 +48,7 @@ const navigation: {
   { name: "Recycling Practices", icon: "♻", description: "Reuse & material recovery" },
 ];
 const roleNavigation: Record<"Individual" | "Contractor" | "Laboratory" | "Student", Section[]> = {
-  Individual: ["Overview", "Material Explorer", "Compare Materials", "Project Recommendations"],
+  Individual: ["Overview", "Material Explorer", "Compare Materials"],
   Contractor: ["Overview", "Project Recommendations", "Material Explorer", "Compare Materials", "IS Standards", "Technical Reports", "Recycling Practices"],
   Laboratory: ["Overview", "Material Explorer", "IS Standards", "Evidence & Verification", "Technical Reports"],
   Student: ["Overview", "Material Explorer", "Project Recommendations", "Compare Materials", "IS Standards", "Technical Reports", "Recycling Practices"],
@@ -79,10 +79,9 @@ const roleOverview: Record<"Individual" | "Contractor" | "Laboratory" | "Student
 
 const roleWorkflows: Record<"Individual" | "Contractor" | "Laboratory" | "Student", { number: string; title: string; text: string; section: Section; tag: string }[]> = {
   Individual: [
-    { number: "01", title: "Choose a project area", text: "Start with walls, roofing, flooring, finishes or other home requirements.", section: "Project Recommendations", tag: "YOUR NEEDS" },
-    { number: "02", title: "Explore materials", text: "Discover conventional and sustainable options in simple categories.", section: "Material Explorer", tag: "DISCOVER" },
-    { number: "03", title: "Compare your options", text: "Review applications, advantages, limitations and indicative prices.", section: "Compare Materials", tag: "COMPARE" },
-    { number: "04", title: "Prepare for a discussion", text: "Use your shortlist to discuss final suitability and specifications with your architect or engineer.", section: "Compare Materials", tag: "PLAN AHEAD" },
+    { number: "01", title: "Explore home materials", text: "Start with walls, roofing, flooring, finishes and other common home applications.", section: "Material Explorer", tag: "DISCOVER" },
+    { number: "02", title: "Compare your options", text: "Review applications, advantages, limitations and indicative planning prices.", section: "Compare Materials", tag: "COMPARE" },
+    { number: "03", title: "Prepare for a discussion", text: "Use your shortlist to discuss final suitability and specifications with your architect or engineer.", section: "Compare Materials", tag: "PLAN AHEAD" },
   ],
   Contractor: [
     { number: "01", title: "Define the project", text: "Enter project type, application, site exposure and budget priorities.", section: "Project Recommendations", tag: "PROJECT BRIEF" },
@@ -110,7 +109,6 @@ const roleQuickAccess: Record<"Individual" | "Contractor" | "Laboratory" | "Stud
   Individual: [
     { title: "Material Explorer", description: "Browse options for home construction and renovation.", icon: "◈", section: "Material Explorer" },
     { title: "Compare Materials", description: "Understand differences in use, properties and indicative price.", icon: "⇄", section: "Compare Materials" },
-    { title: "Project Recommendations", description: "Explore options based on your project needs.", icon: "✳", section: "Project Recommendations" },
   ],
   Contractor: [
     { title: "Project Recommendations", description: "Build a project brief and discover candidate alternatives.", icon: "✳", section: "Project Recommendations" },
