@@ -47,6 +47,91 @@ const navigation: {
   { name: "Technical Reports", icon: "▧", description: "Project documentation" },
   { name: "Recycling Practices", icon: "♻", description: "Reuse & material recovery" },
 ];
+const roleNavigation: Record<"Individual" | "Contractor" | "Laboratory" | "Student", Section[]> = {
+  Individual: ["Overview", "Material Explorer", "Compare Materials", "Project Recommendations"],
+  Contractor: ["Overview", "Project Recommendations", "Material Explorer", "Compare Materials", "IS Standards", "Technical Reports", "Recycling Practices"],
+  Laboratory: ["Overview", "Material Explorer", "IS Standards", "Evidence & Verification", "Technical Reports"],
+  Student: ["Overview", "Material Explorer", "Project Recommendations", "Compare Materials", "IS Standards", "Technical Reports", "Recycling Practices"],
+};
+
+const roleOverview: Record<"Individual" | "Contractor" | "Laboratory" | "Student", { eyebrow: string; title: string; description: string }> = {
+  Individual: {
+    eyebrow: "YOUR HOME & RENOVATION MATERIAL GUIDE",
+    title: "Make confident choices for your home.",
+    description: "Discover practical material options, compare indicative prices and understand the pros and cons before discussing your choices with a building professional.",
+  },
+  Contractor: {
+    eyebrow: "YOUR CONSTRUCTION PROJECT WORKSPACE",
+    title: "Plan projects. Compare materials. Build smarter.",
+    description: "Prepare project briefs, explore sustainable alternatives, compare material options and review useful standards and project documentation.",
+  },
+  Laboratory: {
+    eyebrow: "YOUR MATERIAL TESTING & QUALITY WORKSPACE",
+    title: "Organise material knowledge and test evidence.",
+    description: "Explore material specifications, review relevant Indian Standards references and maintain supporting test and quality documentation.",
+  },
+  Student: {
+    eyebrow: "YOUR CONSTRUCTION LEARNING WORKSPACE",
+    title: "Explore materials. Compare ideas. Learn by doing.",
+    description: "Study conventional and sustainable materials, compare their properties and connect academic concepts with standards and technical reports.",
+  },
+};
+
+const roleWorkflows: Record<"Individual" | "Contractor" | "Laboratory" | "Student", { number: string; title: string; text: string; section: Section; tag: string }[]> = {
+  Individual: [
+    { number: "01", title: "Choose a project area", text: "Start with walls, roofing, flooring, finishes or other home requirements.", section: "Project Recommendations", tag: "YOUR NEEDS" },
+    { number: "02", title: "Explore materials", text: "Discover conventional and sustainable options in simple categories.", section: "Material Explorer", tag: "DISCOVER" },
+    { number: "03", title: "Compare your options", text: "Review applications, advantages, limitations and indicative prices.", section: "Compare Materials", tag: "COMPARE" },
+    { number: "04", title: "Prepare for a discussion", text: "Use your shortlist to discuss final suitability and specifications with your architect or engineer.", section: "Compare Materials", tag: "PLAN AHEAD" },
+  ],
+  Contractor: [
+    { number: "01", title: "Define the project", text: "Enter project type, application, site exposure and budget priorities.", section: "Project Recommendations", tag: "PROJECT BRIEF" },
+    { number: "02", title: "Find alternatives", text: "Identify material options relevant to the project application.", section: "Project Recommendations", tag: "DISCOVERY" },
+    { number: "03", title: "Compare & shortlist", text: "Review indicative rates, properties, advantages and limitations.", section: "Compare Materials", tag: "SELECTION" },
+    { number: "04", title: "Review standards", text: "Check relevant Indian Standards references before specification decisions.", section: "IS Standards", tag: "SPECIFICATION" },
+    { number: "05", title: "Document decisions", text: "Prepare a technical material review for project discussions.", section: "Technical Reports", tag: "DOCUMENTATION" },
+  ],
+  Laboratory: [
+    { number: "01", title: "Find the material", text: "Locate the material and review its recorded properties and intended applications.", section: "Material Explorer", tag: "MATERIAL" },
+    { number: "02", title: "Review standards", text: "Identify relevant Indian Standards references and applicability notes.", section: "IS Standards", tag: "REFERENCE" },
+    { number: "03", title: "Organise test evidence", text: "Record test reports and supporting documents for review.", section: "Evidence & Verification", tag: "QA / QC" },
+    { number: "04", title: "Prepare documentation", text: "Compile material information and evidence records into a technical report.", section: "Technical Reports", tag: "REPORTING" },
+  ],
+  Student: [
+    { number: "01", title: "Explore a material family", text: "Browse construction materials by category and application.", section: "Material Explorer", tag: "LEARN" },
+    { number: "02", title: "Compare alternatives", text: "Study properties, uses, advantages and limitations side by side.", section: "Compare Materials", tag: "ANALYSE" },
+    { number: "03", title: "Study standards", text: "Explore relevant Indian Standards references for your topic.", section: "IS Standards", tag: "RESEARCH" },
+    { number: "04", title: "Prepare a project brief", text: "Use project recommendations to explore options for an academic case study.", section: "Project Recommendations", tag: "APPLY" },
+    { number: "05", title: "Create a technical report", text: "Organise material findings for coursework and project documentation.", section: "Technical Reports", tag: "DOCUMENT" },
+  ],
+};
+
+const roleQuickAccess: Record<"Individual" | "Contractor" | "Laboratory" | "Student", { title: string; description: string; icon: string; section: Section }[]> = {
+  Individual: [
+    { title: "Material Explorer", description: "Browse options for home construction and renovation.", icon: "◈", section: "Material Explorer" },
+    { title: "Compare Materials", description: "Understand differences in use, properties and indicative price.", icon: "⇄", section: "Compare Materials" },
+    { title: "Project Recommendations", description: "Explore options based on your project needs.", icon: "✳", section: "Project Recommendations" },
+  ],
+  Contractor: [
+    { title: "Project Recommendations", description: "Build a project brief and discover candidate alternatives.", icon: "✳", section: "Project Recommendations" },
+    { title: "Material Explorer", description: "Browse the full construction material catalogue.", icon: "◈", section: "Material Explorer" },
+    { title: "Compare Materials", description: "Review properties and indicative planning rates.", icon: "⇄", section: "Compare Materials" },
+    { title: "IS Standards", description: "Review standards references for project specifications.", icon: "▤", section: "IS Standards" },
+  ],
+  Laboratory: [
+    { title: "Material Explorer", description: "Find materials and review recorded technical properties.", icon: "◈", section: "Material Explorer" },
+    { title: "IS Standards", description: "Search Indian Standards references and applicability.", icon: "▤", section: "IS Standards" },
+    { title: "Evidence & Verification", description: "Register and review material test documentation.", icon: "✓", section: "Evidence & Verification" },
+    { title: "Technical Reports", description: "Compile material and evidence information.", icon: "▧", section: "Technical Reports" },
+  ],
+  Student: [
+    { title: "Material Explorer", description: "Study conventional and sustainable materials.", icon: "◈", section: "Material Explorer" },
+    { title: "Compare Materials", description: "Compare material characteristics for assignments and research.", icon: "⇄", section: "Compare Materials" },
+    { title: "IS Standards", description: "Explore relevant standards references.", icon: "▤", section: "IS Standards" },
+    { title: "Technical Reports", description: "Organise findings for academic documentation.", icon: "▧", section: "Technical Reports" },
+  ],
+};
+
 
 function propertyText(value: unknown): string {
   if (value === null || value === undefined || value === "") {
@@ -187,6 +272,10 @@ export default function Home() {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [selectedProfile, setSelectedProfile] = useState<"Individual" | "Contractor" | "Laboratory" | "Student">("Student");
   const [hasEnteredWorkspace, setHasEnteredWorkspace] = useState(false);
+  const visibleNavigation = navigation.filter((item) => roleNavigation[selectedProfile].includes(item.name));
+  const currentOverview = roleOverview[selectedProfile];
+  const currentWorkflow = roleWorkflows[selectedProfile];
+  const currentQuickAccess = roleQuickAccess[selectedProfile];
 
   // Receive material selections from Project Recommendations.
   useEffect(() => {
@@ -544,7 +633,7 @@ export default function Home() {
             </p>
 
             <nav className="space-y-1">
-              {navigation.map((item) => (
+              {visibleNavigation.map((item) => (
                 <button
                   key={item.name}
                   type="button"
@@ -614,7 +703,7 @@ export default function Home() {
 
             {/* MOBILE NAVIGATION */}
             <nav aria-label="Mobile primary navigation" data-mobile-navigation="true" className="mt-4 flex gap-2 overflow-x-auto pb-2 lg:hidden">
-              {navigation.map((item) => (
+              {visibleNavigation.map((item) => (
                 <button
                   key={item.name}
                   type="button"
@@ -638,19 +727,15 @@ export default function Home() {
                 <section className="relative overflow-hidden rounded-3xl bg-[#174c37] p-7 text-white md:p-10">
                   <div className="relative z-10 max-w-2xl">
                     <p className="text-[10px] font-bold tracking-[3px] text-[#b7d3b7]">
-                      YOUR CONSTRUCTION MATERIAL WORKSPACE
+                      {currentOverview.eyebrow}
                     </p>
 
                     <h1 className="mt-4 text-3xl font-semibold leading-tight md:text-5xl">
-                      Plan smarter. Specify better.
-                      <br />
-                      Build with evidence.
+                      {currentOverview.title}
                     </h1>
 
                     <p className="mt-5 max-w-xl text-sm leading-7 text-[#d2e1d1]">
-                      Discover sustainable construction materials, compare
-                      engineering properties and evaluate alternatives using
-                      standards and technical evidence.
+                      {currentOverview.description}
                     </p>
 
                     <div className="mt-7 flex flex-wrap gap-3">
@@ -677,144 +762,14 @@ export default function Home() {
                   <div className="pointer-events-none absolute -bottom-32 right-32 h-72 w-72 rounded-full border border-[#6e9c78]/30" />
                 </section>
 
-                {/* CHOOSE YOUR PROFILE */}
-                <section className="space-y-5">
+                {/* CURRENT ROLE */}
+                <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#dce8d8] bg-white p-5">
                   <div>
-                    <p className="text-[10px] font-bold tracking-[2px] text-[#8a9b8b]">
-                      A WORKSPACE FOR EVERYONE IN CONSTRUCTION
-                    </p>
-                    <h2 className="mt-2 text-xl font-semibold text-[#263b2e]">
-                      How will you use SustainAI?
-                    </h2>
-                    <p className="mt-2 max-w-3xl text-sm leading-6 text-[#829084]">
-                      Choose the profile closest to your role to see the tools and benefits most relevant to your work.
-                    </p>
+                    <p className="text-[10px] font-bold tracking-[2px] text-[#8a9b8b]">YOUR SELECTED WORKSPACE</p>
+                    <h2 className="mt-1 text-lg font-semibold">{selectedProfile === "Individual" ? "Homeowner / Individual" : selectedProfile === "Contractor" ? "Contractor / Builder" : selectedProfile === "Laboratory" ? "Laboratory / QA-QC" : "Student / Researcher"}</h2>
+                    <p className="mt-1 text-xs text-[#829084]">Your dashboard and navigation are tailored to this profile.</p>
                   </div>
-
-                  <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    {[
-                      {
-                        id: "Individual" as const,
-                        icon: "⌂",
-                        title: "Homeowner / Individual",
-                        subtitle: "Planning a home or renovation",
-                        benefit: "Understand material choices before discussing them with your engineer or contractor.",
-                        action: "Explore materials",
-                        section: "Material Explorer" as Section,
-                      },
-                      {
-                        id: "Contractor" as const,
-                        icon: "▦",
-                        title: "Contractor / Builder",
-                        subtitle: "Delivering construction projects",
-                        benefit: "Discover alternatives, compare indicative rates and organise material decisions for project discussions.",
-                        action: "Start project brief",
-                        section: "Project Recommendations" as Section,
-                      },
-                      {
-                        id: "Laboratory" as const,
-                        icon: "⚗",
-                        title: "Laboratory / QA-QC",
-                        subtitle: "Testing and quality assurance",
-                        benefit: "Find relevant standards references and organise test evidence for material review. SustainAI does not perform or certify laboratory tests.",
-                        action: "Review evidence",
-                        section: "Evidence & Verification" as Section,
-                      },
-                      {
-                        id: "Student" as const,
-                        icon: "▤",
-                        title: "Student / Researcher",
-                        subtitle: "Learning and academic projects",
-                        benefit: "Explore construction materials, compare their properties, study IS references and prepare technical documentation.",
-                        action: "Compare materials",
-                        section: "Compare Materials" as Section,
-                      },
-                    ].map((profile) => {
-                      const isSelected = selectedProfile === profile.id;
-                      return (
-                        <button
-                          key={profile.id}
-                          type="button"
-                          aria-pressed={isSelected}
-                          onClick={() => setSelectedProfile(profile.id)}
-                          className={`rounded-2xl border p-5 text-left transition hover:-translate-y-1 hover:shadow-md ${
-                            isSelected
-                              ? "border-[#47734f] bg-[#edf4ec] ring-2 ring-[#b8d1b8]"
-                              : "border-[#e5e9df] bg-white hover:border-[#a9c3a8]"
-                          }`}
-                        >
-                          <div className="flex items-center justify-between">
-                            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-2xl text-[#47734f]">{profile.icon}</span>
-                            <span className={`rounded-full px-2.5 py-1 text-[9px] font-bold ${
-                              isSelected ? "bg-[#174c37] text-white" : "bg-[#f2f5ef] text-[#829084]"
-                            }`}>{isSelected ? "SELECTED" : "SELECT PROFILE"}</span>
-                          </div>
-                          <h3 className="mt-4 text-sm font-semibold text-[#263b2e]">{profile.title}</h3>
-                          <p className="mt-1 text-[11px] text-[#8a988b]">{profile.subtitle}</p>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {(() => {
-                    const profiles = {
-                      Individual: {
-                        title: "Make informed choices for your home",
-                        description: "SustainAI helps you understand common and sustainable material options, compare indicative prices and prepare better questions for your architect or contractor.",
-                        benefits: ["Discover materials for walls, floors, roofs and finishes", "Compare indicative price ranges and material characteristics", "Understand relevant standards and evidence before making a decision"],
-                        action: "Explore the material library",
-                        section: "Material Explorer" as Section,
-                      },
-                      Contractor: {
-                        title: "Make project material decisions more confidently",
-                        description: "Use one workspace to explore alternatives, prepare a project brief and compare materials before finalising specifications and procurement.",
-                        benefits: ["Identify possible alternatives for a project application", "Review indicative rates and compare material properties", "Refer to standards and organise supporting technical documents"],
-                        action: "Create a project brief",
-                        section: "Project Recommendations" as Section,
-                      },
-                      Laboratory: {
-                        title: "Support material testing and quality documentation",
-                        description: "Use the standards and evidence sections as a reference workspace when reviewing material requirements and organising test-related records.",
-                        benefits: ["Find relevant Indian Standards references in the catalogue", "Review the evidence information recorded for materials", "Prepare technical documentation for review and communication"],
-                        action: "Open evidence and verification",
-                        section: "Evidence & Verification" as Section,
-                      },
-                      Student: {
-                        title: "Turn construction material research into practical learning",
-                        description: "Explore conventional and sustainable materials, compare their properties and connect classroom concepts with standards and technical documentation.",
-                        benefits: ["Study a broad catalogue of construction materials", "Compare applications, advantages and limitations", "Explore IS references and prepare technical reports for academic work"],
-                        action: "Compare materials",
-                        section: "Compare Materials" as Section,
-                      },
-                    }[selectedProfile];
-                    return (
-                      <div className="grid gap-6 rounded-3xl border border-[#dce8d8] bg-white p-6 md:grid-cols-[1.2fr_1fr] md:p-8">
-                        <div>
-                          <p className="text-[10px] font-bold tracking-[2px] text-[#6e9272]">YOUR SUSTAINAI BENEFITS</p>
-                          <h3 className="mt-2 text-xl font-semibold text-[#263b2e]">{profiles.title}</h3>
-                          <p className="mt-3 text-sm leading-7 text-[#788579]">{profiles.description}</p>
-                          <button
-                            type="button"
-                            onClick={() => navigateTo(profiles.section)}
-                            className="mt-5 rounded-xl bg-[#174c37] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#286448]"
-                          >
-                            {profiles.action} →
-                          </button>
-                        </div>
-                        <div className="rounded-2xl bg-[#f5f8f2] p-5">
-                          <h4 className="text-xs font-bold uppercase tracking-wide text-[#47734f]">What you gain</h4>
-                          <ul className="mt-4 space-y-3">
-                            {profiles.benefits.map((benefit) => (
-                              <li key={benefit} className="flex gap-3 text-xs leading-5 text-[#667568]">
-                                <span className="mt-0.5 text-sm font-bold text-[#47734f]">✓</span>
-                                <span>{benefit}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-                    );
-                  })()}
+                  <button type="button" onClick={() => setHasEnteredWorkspace(false)} className="rounded-xl border border-[#dce8d8] px-4 py-2.5 text-xs font-semibold text-[#47734f] hover:bg-[#f2f6ef]">Change profile</button>
                 </section>
 
                 {/* DASHBOARD STATS */}
@@ -867,68 +822,19 @@ export default function Home() {
                   ))}
                 </section>
 
-                {/* WORKFLOW */}
+                {/* ROLE-SPECIFIC WORKFLOW */}
                 <section>
                   <div className="mb-5">
                     <p className="text-[10px] font-bold tracking-[2px] text-[#8a9b8b]">
-                      PROJECT DELIVERY WORKFLOW
+                      YOUR WORKFLOW
                     </p>
                     <h2 className="mt-2 text-xl font-semibold">
-                      A practical workflow from project brief to specification
+                      {selectedProfile === "Individual" ? "From home ideas to informed material choices" : selectedProfile === "Contractor" ? "From project brief to material specification" : selectedProfile === "Laboratory" ? "From material reference to quality documentation" : "From material exploration to academic reporting"}
                     </h2>
                   </div>
-
-                  <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-                    {[
-                      {
-                        number: "01",
-                        title: "Define the project",
-                        text: "Set the building or infrastructure type, use and site requirements.",
-                        section: "Project Recommendations" as Section,
-                        tag: "PROJECT BRIEF",
-                      },
-                      {
-                        number: "02",
-                        title: "Explore materials",
-                        text: "Browse conventional, sustainable and alternative construction materials.",
-                        section: "Material Explorer" as Section,
-                        tag: "MATERIAL TAKE-OFF",
-                      },
-                      {
-                        number: "03",
-                        title: "Shortlist & compare",
-                        text: "Compare applications, properties, advantages and limitations.",
-                        section: "Compare Materials" as Section,
-                        tag: "SELECTION",
-                      },
-                      {
-                        number: "04",
-                        title: "Check IS standards",
-                        text: "Review relevant Indian Standards references for the intended application.",
-                        section: "IS Standards" as Section,
-                        tag: "SPECIFICATION",
-                      },
-                      {
-                        number: "05",
-                        title: "Review site evidence",
-                        text: "Organise product-specific test reports, certificates and supporting records.",
-                        section: "Evidence & Verification" as Section,
-                        tag: "QUALITY CHECK",
-                      },
-                      {
-                        number: "06",
-                        title: "Prepare the report",
-                        text: "Compile the material review into a technical project report.",
-                        section: "Technical Reports" as Section,
-                        tag: "DOCUMENTATION",
-                      },
-                    ].map((step) => (
-                      <button
-                        key={step.number}
-                        type="button"
-                        onClick={() => navigateTo(step.section)}
-                        className="group rounded-2xl border border-[#ded6ca] bg-[#fffdf8] p-5 text-left transition hover:-translate-y-1 hover:border-[#c47742] hover:shadow-lg"
-                      >
+                  <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    {currentWorkflow.map((step) => (
+                      <button key={step.number} type="button" onClick={() => navigateTo(step.section)} className="group rounded-2xl border border-[#ded6ca] bg-[#fffdf8] p-5 text-left transition hover:-translate-y-1 hover:border-[#c47742] hover:shadow-lg">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-extrabold text-[#b65c32]">{step.number}</span>
                           <span className="rounded-full bg-[#eee8dc] px-2.5 py-1 text-[9px] font-bold tracking-wider text-[#6b6258]">{step.tag}</span>
@@ -941,55 +847,18 @@ export default function Home() {
                   </div>
                 </section>
 
-                {/* QUICK ACCESS */}
+                {/* ROLE-SPECIFIC QUICK ACCESS */}
                 <section>
                   <div className="mb-5">
-                    <p className="text-[10px] font-bold tracking-[2px] text-[#8a9b8b]">
-                      QUICK ACCESS
-                    </p>
-                    <h2 className="mt-2 text-xl font-semibold">
-                      Continue your work
-                    </h2>
+                    <p className="text-[10px] font-bold tracking-[2px] text-[#8a9b8b]">QUICK ACCESS</p>
+                    <h2 className="mt-2 text-xl font-semibold">Tools for your work</h2>
                   </div>
-
                   <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    {[
-                      {
-                        title: "Material Explorer",
-                        description: "Browse the construction material catalogue.",
-                        icon: "◈",
-                        section: "Material Explorer" as Section,
-                      },
-                      {
-                        title: "Project Recommendations",
-                        description: "Find alternatives based on project requirements.",
-                        icon: "✳",
-                        section: "Project Recommendations" as Section,
-                      },
-                      {
-                        title: "IS Standards",
-                        description: "Explore relevant Indian Standards references.",
-                        icon: "▤",
-                        section: "IS Standards" as Section,
-                      },
-                      {
-                        title: "Evidence & Verification",
-                        description: "Upload and review supporting documents.",
-                        icon: "✓",
-                        section: "Evidence & Verification" as Section,
-                      },
-                    ].map((item) => (
-                      <button
-                        key={item.title}
-                        type="button"
-                        onClick={() => navigateTo(item.section)}
-                        className="rounded-2xl border border-[#e5e9df] bg-white p-5 text-left transition hover:-translate-y-1 hover:border-[#9db9a0] hover:shadow-md"
-                      >
+                    {currentQuickAccess.map((item) => (
+                      <button key={item.title} type="button" onClick={() => navigateTo(item.section)} className="rounded-2xl border border-[#e5e9df] bg-white p-5 text-left transition hover:-translate-y-1 hover:border-[#9db9a0] hover:shadow-md">
                         <span className="text-2xl text-[#6c9572]">{item.icon}</span>
                         <h3 className="mt-4 text-sm font-semibold">{item.title}</h3>
-                        <p className="mt-2 text-xs leading-5 text-[#829084]">
-                          {item.description}
-                        </p>
+                        <p className="mt-2 text-xs leading-5 text-[#829084]">{item.description}</p>
                       </button>
                     ))}
                   </div>
@@ -1100,7 +969,7 @@ export default function Home() {
             )}
 
             {/* PROJECT RECOMMENDATIONS */}
-            {active === "Project Recommendations" && (
+            {(selectedProfile !== "Laboratory") && active === "Project Recommendations" && (
               <ProjectRecommendations />
             )}
 
@@ -1363,16 +1232,16 @@ export default function Home() {
             )}
 
             {/* IS STANDARDS */}
-            {active === "IS Standards" && <StandardsModule />}
+            {(selectedProfile !== "Individual") && active === "IS Standards" && <StandardsModule />}
 
             {/* EVIDENCE AND VERIFICATION */}
-            {active === "Evidence & Verification" && <EvidenceModule />}
+            {(selectedProfile === "Laboratory") && active === "Evidence & Verification" && <EvidenceModule />}
 
             {/* TECHNICAL REPORTS */}
-            {active === "Technical Reports" && <TechnicalReportsModule />}
+            {(selectedProfile !== "Individual") && active === "Technical Reports" && <TechnicalReportsModule />}
 
             {/* RECYCLING METHODS AND PRACTICES */}
-            {active === "Recycling Practices" && <RecyclingPracticesModule />}
+            {(selectedProfile === "Contractor" || selectedProfile === "Student") && active === "Recycling Practices" && <RecyclingPracticesModule />}
 
             {/* FOOTER */}
             <footer className="mt-12 border-t border-[#e5e9df] pt-6">
