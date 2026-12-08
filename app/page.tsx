@@ -186,6 +186,7 @@ export default function Home() {
 
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [selectedProfile, setSelectedProfile] = useState<"Individual" | "Contractor" | "Laboratory" | "Student">("Student");
+  const [hasEnteredWorkspace, setHasEnteredWorkspace] = useState(false);
 
   // Receive material selections from Project Recommendations.
   useEffect(() => {
@@ -369,6 +370,135 @@ export default function Home() {
           </div>
         </div>
       </article>
+    );
+  }
+
+  if (!hasEnteredWorkspace) {
+    const entryProfiles = [
+      {
+        id: "Individual" as const,
+        icon: "⌂",
+        title: "Homeowner / Individual",
+        subtitle: "Planning a home, renovation or personal project",
+        benefit: "Understand material options, compare indicative prices and prepare informed questions for your engineer or contractor.",
+        tools: ["Explore materials", "Compare indicative prices", "Understand standards and evidence"],
+      },
+      {
+        id: "Contractor" as const,
+        icon: "▦",
+        title: "Contractor / Builder",
+        subtitle: "Managing construction and site decisions",
+        benefit: "Explore project-specific material alternatives, compare properties and review indicative rates before finalising specifications.",
+        tools: ["Prepare a project brief", "Discover material alternatives", "Review rates and technical references"],
+      },
+      {
+        id: "Laboratory" as const,
+        icon: "⚗",
+        title: "Laboratory / QA-QC",
+        subtitle: "Testing, inspection and quality assurance",
+        benefit: "Use standards references and the evidence workspace to organise material review and test-related documentation.",
+        tools: ["Review IS references", "Organise test evidence", "Prepare technical documentation"],
+      },
+      {
+        id: "Student" as const,
+        icon: "▤",
+        title: "Student / Researcher",
+        subtitle: "Academic learning, projects and research",
+        benefit: "Connect classroom concepts with real construction materials, compare their properties and explore technical references.",
+        tools: ["Explore 120 catalogue materials", "Compare applications and properties", "Study standards and reports"],
+      },
+    ];
+    const chosenProfile = entryProfiles.find((profile) => profile.id === selectedProfile)!;
+
+    return (
+      <main className="min-h-screen bg-[#f5f7f1] text-[#263b2e]">
+        <div className="relative min-h-screen overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(119,157,113,0.18),transparent_30%),radial-gradient(circle_at_5%_90%,rgba(196,177,139,0.18),transparent_28%)]" />
+          <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col px-5 py-7 md:px-10">
+            <header className="flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#dce8d8] bg-white p-1 shadow-sm">
+                <img src="/sustainai-logo.svg" alt="SustainAI logo" className="h-full w-full object-contain" />
+              </div>
+              <div>
+                <p className="text-xl font-bold tracking-tight">SustainAI</p>
+                <p className="text-[9px] font-semibold tracking-[2px] text-[#829084]">SUSTAINABLE CONSTRUCTION INTELLIGENCE</p>
+              </div>
+              <span className="ml-auto hidden rounded-full border border-[#dce8d8] bg-white px-4 py-2 text-[10px] font-semibold tracking-wide text-[#58725d] sm:inline-flex">EXPLORE · COMPARE · VERIFY</span>
+            </header>
+
+            <section className="mx-auto my-auto w-full max-w-5xl py-12">
+              <div className="mx-auto max-w-3xl text-center">
+                <p className="text-[10px] font-bold tracking-[3px] text-[#6e9272]">WELCOME TO SUSTAINAI</p>
+                <h1 className="mt-4 text-3xl font-semibold leading-tight text-[#203b2c] md:text-5xl">
+                  Smarter material decisions<br className="hidden sm:block" /> start with your role.
+                </h1>
+                <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#788579]">
+                  Tell us how you are involved in construction. We’ll take you to a workspace with relevant tools, material information and practical benefits.
+                </p>
+              </div>
+
+              <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                {entryProfiles.map((profile) => {
+                  const isSelected = selectedProfile === profile.id;
+                  return (
+                    <button
+                      key={profile.id}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => setSelectedProfile(profile.id)}
+                      className={`rounded-2xl border p-5 text-left transition hover:-translate-y-1 hover:shadow-lg ${
+                        isSelected
+                          ? "border-[#47734f] bg-[#edf4ec] ring-2 ring-[#b8d1b8] shadow-md"
+                          : "border-[#e2e9df] bg-white hover:border-[#a9c3a8]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f1f6ee] text-2xl text-[#47734f]">{profile.icon}</span>
+                        <span className={`rounded-full px-2.5 py-1 text-[9px] font-bold ${
+                          isSelected ? "bg-[#174c37] text-white" : "bg-[#f2f5ef] text-[#829084]"
+                        }`}>{isSelected ? "SELECTED" : "CHOOSE"}</span>
+                      </div>
+                      <h2 className="mt-5 text-sm font-semibold text-[#263b2e]">{profile.title}</h2>
+                      <p className="mt-2 min-h-[40px] text-[11px] leading-5 text-[#8a988b]">{profile.subtitle}</p>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-5 grid gap-6 rounded-3xl border border-[#dce8d8] bg-white p-6 shadow-sm md:grid-cols-[1.2fr_1fr] md:p-8">
+                <div>
+                  <p className="text-[10px] font-bold tracking-[2px] text-[#6e9272]">YOUR PERSONALIZED WORKSPACE</p>
+                  <h2 className="mt-2 text-xl font-semibold text-[#263b2e]">{chosenProfile.title}</h2>
+                  <p className="mt-3 text-sm leading-7 text-[#788579]">{chosenProfile.benefit}</p>
+                  <button
+                    type="button"
+                    onClick={() => setHasEnteredWorkspace(true)}
+                    className="mt-6 inline-flex items-center rounded-xl bg-[#174c37] px-6 py-3.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#286448]"
+                  >
+                    Continue to SustainAI <span className="ml-2">→</span>
+                  </button>
+                  <p className="mt-3 text-[10px] text-[#9aa69a]">Profile selection only · No account or password required</p>
+                </div>
+                <div className="rounded-2xl bg-[#f5f8f2] p-5">
+                  <h3 className="text-xs font-bold uppercase tracking-wide text-[#47734f]">What you can do</h3>
+                  <ul className="mt-4 space-y-3">
+                    {chosenProfile.tools.map((tool) => (
+                      <li key={tool} className="flex gap-3 text-xs leading-5 text-[#667568]">
+                        <span className="font-bold text-[#47734f]">✓</span><span>{tool}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <p className="mt-7 text-center text-[10px] text-[#9aa69a]">
+                SustainAI is a decision-support workspace. Final material selection and engineering approval require project-specific verification.
+              </p>
+            </section>
+
+            <footer className="pt-5 text-center text-[10px] text-[#a0aaa0]">© 2026 SustainAI · Sustainable Construction Intelligence</footer>
+          </div>
+        </div>
+      </main>
     );
   }
 
