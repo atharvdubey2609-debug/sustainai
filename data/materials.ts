@@ -507,7 +507,7 @@ const conventionalAlternatives: Record<string, string> = {
 // Numerical results below belong to the cited specimen/mix/programme only; they are
 // not universal product properties, BIS certification or project design values.
 const researchEvidence: Record<string, Material["evidence"]> = {
-  MAT008: [
+  MAT032: [
     { title: "NIT Rourkela laboratory test report for supplied fly ash brick samples (2017)", url: "https://cdn.cseindia.org/attachments/0.17666400_1533101012_Understanding-of-different-fly-ash-manufacturing-machines--Neptune.pdf#page=52", type: "Institutional laboratory test report" }
   ],
   MAT013: [
@@ -529,7 +529,7 @@ const researchEvidence: Record<string, Material["evidence"]> = {
 };
 
 const researchProperties: Record<string, Material["properties"]> = {
-  MAT008: [
+  MAT032: [
     { property: "Compressive strength (individual supplied samples)", value: "9.3–13.4", unit: "MPa", source: "NIT Rourkela laboratory test report, 2017; six submitted samples only" },
     { property: "Water absorption (individual supplied samples)", value: "14.2–22.9", unit: "%", source: "NIT Rourkela laboratory test report, 2017; six submitted samples only" }
   ],
