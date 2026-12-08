@@ -185,6 +185,7 @@ export default function Home() {
     useState<Material | null>(null);
 
   const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [selectedProfile, setSelectedProfile] = useState<"Individual" | "Contractor" | "Laboratory" | "Student">("Student");
 
   // Receive material selections from Project Recommendations.
   useEffect(() => {
@@ -544,6 +545,146 @@ export default function Home() {
                   <div className="pointer-events-none absolute -right-16 -top-24 h-80 w-80 rounded-full border border-[#6e9c78]/30" />
                   <div className="pointer-events-none absolute -right-4 -top-12 h-60 w-60 rounded-full border border-[#6e9c78]/30" />
                   <div className="pointer-events-none absolute -bottom-32 right-32 h-72 w-72 rounded-full border border-[#6e9c78]/30" />
+                </section>
+
+                {/* CHOOSE YOUR PROFILE */}
+                <section className="space-y-5">
+                  <div>
+                    <p className="text-[10px] font-bold tracking-[2px] text-[#8a9b8b]">
+                      A WORKSPACE FOR EVERYONE IN CONSTRUCTION
+                    </p>
+                    <h2 className="mt-2 text-xl font-semibold text-[#263b2e]">
+                      How will you use SustainAI?
+                    </h2>
+                    <p className="mt-2 max-w-3xl text-sm leading-6 text-[#829084]">
+                      Choose the profile closest to your role to see the tools and benefits most relevant to your work.
+                    </p>
+                  </div>
+
+                  <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                    {[
+                      {
+                        id: "Individual" as const,
+                        icon: "⌂",
+                        title: "Homeowner / Individual",
+                        subtitle: "Planning a home or renovation",
+                        benefit: "Understand material choices before discussing them with your engineer or contractor.",
+                        action: "Explore materials",
+                        section: "Material Explorer" as Section,
+                      },
+                      {
+                        id: "Contractor" as const,
+                        icon: "▦",
+                        title: "Contractor / Builder",
+                        subtitle: "Delivering construction projects",
+                        benefit: "Discover alternatives, compare indicative rates and organise material decisions for project discussions.",
+                        action: "Start project brief",
+                        section: "Project Recommendations" as Section,
+                      },
+                      {
+                        id: "Laboratory" as const,
+                        icon: "⚗",
+                        title: "Laboratory / QA-QC",
+                        subtitle: "Testing and quality assurance",
+                        benefit: "Find relevant standards references and organise test evidence for material review. SustainAI does not perform or certify laboratory tests.",
+                        action: "Review evidence",
+                        section: "Evidence & Verification" as Section,
+                      },
+                      {
+                        id: "Student" as const,
+                        icon: "▤",
+                        title: "Student / Researcher",
+                        subtitle: "Learning and academic projects",
+                        benefit: "Explore construction materials, compare their properties, study IS references and prepare technical documentation.",
+                        action: "Compare materials",
+                        section: "Compare Materials" as Section,
+                      },
+                    ].map((profile) => {
+                      const isSelected = selectedProfile === profile.id;
+                      return (
+                        <button
+                          key={profile.id}
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() => setSelectedProfile(profile.id)}
+                          className={`rounded-2xl border p-5 text-left transition hover:-translate-y-1 hover:shadow-md ${
+                            isSelected
+                              ? "border-[#47734f] bg-[#edf4ec] ring-2 ring-[#b8d1b8]"
+                              : "border-[#e5e9df] bg-white hover:border-[#a9c3a8]"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-2xl text-[#47734f]">{profile.icon}</span>
+                            <span className={`rounded-full px-2.5 py-1 text-[9px] font-bold ${
+                              isSelected ? "bg-[#174c37] text-white" : "bg-[#f2f5ef] text-[#829084]"
+                            }`}>{isSelected ? "SELECTED" : "SELECT PROFILE"}</span>
+                          </div>
+                          <h3 className="mt-4 text-sm font-semibold text-[#263b2e]">{profile.title}</h3>
+                          <p className="mt-1 text-[11px] text-[#8a988b]">{profile.subtitle}</p>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {(() => {
+                    const profiles = {
+                      Individual: {
+                        title: "Make informed choices for your home",
+                        description: "SustainAI helps you understand common and sustainable material options, compare indicative prices and prepare better questions for your architect or contractor.",
+                        benefits: ["Discover materials for walls, floors, roofs and finishes", "Compare indicative price ranges and material characteristics", "Understand relevant standards and evidence before making a decision"],
+                        action: "Explore the material library",
+                        section: "Material Explorer" as Section,
+                      },
+                      Contractor: {
+                        title: "Make project material decisions more confidently",
+                        description: "Use one workspace to explore alternatives, prepare a project brief and compare materials before finalising specifications and procurement.",
+                        benefits: ["Identify possible alternatives for a project application", "Review indicative rates and compare material properties", "Refer to standards and organise supporting technical documents"],
+                        action: "Create a project brief",
+                        section: "Project Recommendations" as Section,
+                      },
+                      Laboratory: {
+                        title: "Support material testing and quality documentation",
+                        description: "Use the standards and evidence sections as a reference workspace when reviewing material requirements and organising test-related records.",
+                        benefits: ["Find relevant Indian Standards references in the catalogue", "Review the evidence information recorded for materials", "Prepare technical documentation for review and communication"],
+                        action: "Open evidence and verification",
+                        section: "Evidence & Verification" as Section,
+                      },
+                      Student: {
+                        title: "Turn construction material research into practical learning",
+                        description: "Explore conventional and sustainable materials, compare their properties and connect classroom concepts with standards and technical documentation.",
+                        benefits: ["Study a broad catalogue of construction materials", "Compare applications, advantages and limitations", "Explore IS references and prepare technical reports for academic work"],
+                        action: "Compare materials",
+                        section: "Compare Materials" as Section,
+                      },
+                    }[selectedProfile];
+                    return (
+                      <div className="grid gap-6 rounded-3xl border border-[#dce8d8] bg-white p-6 md:grid-cols-[1.2fr_1fr] md:p-8">
+                        <div>
+                          <p className="text-[10px] font-bold tracking-[2px] text-[#6e9272]">YOUR SUSTAINAI BENEFITS</p>
+                          <h3 className="mt-2 text-xl font-semibold text-[#263b2e]">{profiles.title}</h3>
+                          <p className="mt-3 text-sm leading-7 text-[#788579]">{profiles.description}</p>
+                          <button
+                            type="button"
+                            onClick={() => navigateTo(profiles.section)}
+                            className="mt-5 rounded-xl bg-[#174c37] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#286448]"
+                          >
+                            {profiles.action} →
+                          </button>
+                        </div>
+                        <div className="rounded-2xl bg-[#f5f8f2] p-5">
+                          <h4 className="text-xs font-bold uppercase tracking-wide text-[#47734f]">What you gain</h4>
+                          <ul className="mt-4 space-y-3">
+                            {profiles.benefits.map((benefit) => (
+                              <li key={benefit} className="flex gap-3 text-xs leading-5 text-[#667568]">
+                                <span className="mt-0.5 text-sm font-bold text-[#47734f]">✓</span>
+                                <span>{benefit}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </section>
 
                 {/* DASHBOARD STATS */}
